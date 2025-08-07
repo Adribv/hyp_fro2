@@ -78,8 +78,7 @@ export async function middleware(request: NextRequest) {
 }
 
 // Configure which routes use this middleware
-// Only enable middleware in production with proper environment variables
-const middlewareConfig = process.env.NODE_ENV === 'production' && process.env.NEXTAUTH_SECRET ? {
+export const config = {
   matcher: [
     /*
      * Match all request paths except for the ones starting with:
@@ -91,8 +90,4 @@ const middlewareConfig = process.env.NODE_ENV === 'production' && process.env.NE
      */
     '/((?!api/auth|_next/static|_next/image|favicon.ico|images).*)',
   ],
-} : {
-  matcher: [] // Disable middleware during build
-};
-
-export const config = middlewareConfig; 
+}; 
